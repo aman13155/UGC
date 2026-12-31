@@ -6,7 +6,7 @@ async function load(){const b=await get(PATH,{access:'private',useCache:false});
 export default async function handler(req,res){
  if(!configured())return send(res,503,{error:'Owner access is not configured'});
  if(!authorized(req))return send(res,401,{error:'Sign in with your owner access code'});
- if(!process.env.BLOB_READ_WRITE_TOKEN)return send(res,503,{error:'Cloud storage is not configured'});
+ if(!process.env.BLOB_STORE_ID&&!process.env.BLOB_READ_WRITE_TOKEN)return send(res,503,{error:'Cloud storage is not configured'});
  try{
   if(req.method==='GET'){const {records}=await load();return send(res,200,{records})}
   if(req.method!=='POST')return send(res,405,{error:'Method not allowed'});
